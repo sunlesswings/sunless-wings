@@ -687,7 +687,7 @@ function finStep(d){fin.z+=d;beben=Math.max(beben,.06+fin.n*.07);if(fin.e){fin.e
 
 
 // ---------- Online: Angriff, Verteidigung, Rangliste. NETZ ist null in der Testfassung ohne Server ----------
-const NETZ={"url": "https://behyacmbnjmwxuggkanx.supabase.co", "key": "sb_publishable_YmQCgDkqLlvwCeCjpcQFVQ_NfD8COdH"},FASS='60650090a5',ZIEL='https://sunlesswings.github.io/sunless-wings/',PVPAB=3;
+const NETZ={"url": "https://behyacmbnjmwxuggkanx.supabase.co", "key": "sb_publishable_YmQCgDkqLlvwCeCjpcQFVQ_NfD8COdH"},FASS='87455083b8',ZIEL='https://sunlesswings.github.io/sunless-wings/',PVPAB=3;
 // Gegen andere Spieler: nach drei Siegen, oder ab Level 5 für alle, die lieber züchten
 const pvpOffen=()=>!!NETZ&&(S.siege>=PVPAB||S.lv>=5),pvpNoch=()=>{const n=PVPAB-S.siege;return!NETZ||pvpOffen()?'':n===1?' One more win and you can battle other players.':` ${n} more wins and you can battle other players.`};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -775,8 +775,8 @@ let zlauf=0,weg_=0;
 const SCHRITT={start:()=>1,intro:()=>S.intro,eier:()=>S.los||S.eier.some(e=>e),nest:()=>S.orte.length>0,gelegt:()=>S.los,kueken:()=>Object.keys(S.seen).length>0,jungtier:()=>alle().some(u=>u.st>1),match:()=>S.v>0,sieg:()=>S.siege>0,sieg3:()=>S.siege>2,konto:()=>S.tok,abwehr:()=>S.vert,angriff:()=>S.a||S.ag,bund:()=>Object.values(S.best).some(r=>r>1),level8:()=>S.lv>7,legende:()=>bestR()>4,tag2:()=>S.erst&&Date.now()-S.erst>864e5};
 async function zaehl(){if(!NETZ||zlauf||weg_||document.hidden||!navigator.onLine)return;if(!S.zl){if(S.los){S.zl={alt:1};return}S.zl={};S.erst=Date.now()}if(S.zl.alt)return;if(S.a)S.ag=1;const l=Object.keys(SCHRITT).filter(k=>!S.zl[k]&&SCHRITT[k]());if(!l.length)return;zlauf=1;try{await rpc('s_zahl',{p_schritte:l,p_spr:SPR});for(const k of l)S.zl[k]=1;save()}catch(e){}zlauf=0}
 // Erst 1, wenn db/006 auf dem Server ist
-const LZ=0;if(NETZ&&LZ)setInterval(zaehl,7000);else $('datb').style.display='none';
-const RECHT=/*RECHT*/0;if(!RECHT)$('re').style.display='none';
+const LZ=1;if(NETZ&&LZ)setInterval(zaehl,7000);else $('datb').style.display='none';
+const RECHT=1;if(!RECHT)$('re').style.display='none';
 // ---------- Sprache: zwei Seiten, ein Spielstand ----------
 const SPR='en';
 function sprache(){save();try{localStorage.setItem('sunless-wings-sprache',SPR==='de'?'en':'de')}catch(e){}location.href=SPR==='de'?'./':'de.html'}
@@ -799,7 +799,7 @@ async function profil(name){$('prt').textContent=name;$('pri').innerHTML='<p cla
  $('pri').innerHTML=`<div class="prk">${pbild(q.ich?meinBild():q.bild)}<div><b>Level ${q.stufe}</b>${comp(q)}<small>Rank ${q.platz} of ${q.von}</small></div><i>${q.punkte}<small>points</small></i></div>`+(q.bot?'':zl('Attack',bil(q.siege,q.nieder)))+zl('Defense',bil(q.vsiege,q.vnieder))+(q.stern!==null?zl('Strongest Wing',`${sterne(q.stern)} ${RN[q.stern]}`):'')+(q.ich||!(q.duell.s+q.duell.n)?'':zl('Against you',`You won <b class="gr">${q.duell.s}</b> and lost <b class="ro">${q.duell.n}</b>.`))+(q.bot?'':zl('Playing since',new Date(+j,m-1,1).toLocaleDateString(SPR,{month:'long',year:'numeric'})));bilderNach()}catch(e){$('pri').innerHTML=`<p class="leer_">${ftext(e)}</p>`}}
 $('prx').onclick=()=>$('prof').classList.remove('on');
 // ---------- Pushnachrichten, freiwillig ----------
-const PUSHK='',PKEY='sunless-wings-push',PARTEN=[['n','Nest','When an egg or Wing needs you'],['a','Attack','When someone attacked you in the arena'],['z','Breeding quests','Once a day, when new quests are waiting']];
+const PUSHK='BElmK3GcbyEboaWEskMSskyBOIzX8C2U1sdlUU_DUYIX8DOQ38LqNIzk-catmIF8wtpKHCTuNwVmrVCsMViCzm0',PKEY='sunless-wings-push',PARTEN=[['n','Nest','When an egg or Wing needs you'],['a','Attack','When someone attacked you in the arena'],['z','Breeding quests','Once a day, when new quests are waiting']];
 let PU={n:0,a:0,z:0};try{PU={...PU,...JSON.parse(localStorage.getItem(PKEY)||'{}')}}catch(e){}
 const puAn=()=>!!(PU.n||PU.a||PU.z),puSave=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PU))}catch(e){}},APFEL=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,puGeht=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window,puFeld=()=>Uint8Array.from(atob(PUSHK.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 // Alle Nester, in denen noch etwas wächst: einmal Bescheid nach frühestens 30 Minuten, noch einmal nach 8 Stunden
