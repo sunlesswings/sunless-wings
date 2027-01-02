@@ -1,5 +1,5 @@
 # Sunless Wings
 
-Brüte Eier aus, zieh Wings groß und tritt gegen andere an.
+Hatch eggs, raise Wings and battle other players.
 
-Spielen: https://sunlesswings.github.io/sunless-wings/
+Play: https://sunlesswings.github.io/sunless-wings/
