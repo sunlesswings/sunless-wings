@@ -644,7 +644,7 @@ function finStep(d){fin.z+=d;beben=Math.max(beben,.06+fin.n*.07);if(fin.e){fin.e
 
 
 // ---------- Online: Angriff, Verteidigung, Rangliste. NETZ ist null in der Testfassung ohne Server ----------
-const NETZ={"url": "https://behyacmbnjmwxuggkanx.supabase.co", "key": "sb_publishable_YmQCgDkqLlvwCeCjpcQFVQ_NfD8COdH"},FASS='fd65d74026',ZIEL='https://sunlesswings.github.io/sunless-wings/',PVPAB=3;
+const NETZ={"url": "https://behyacmbnjmwxuggkanx.supabase.co", "key": "sb_publishable_YmQCgDkqLlvwCeCjpcQFVQ_NfD8COdH"},FASS='1a2017ab3a',ZIEL='https://sunlesswings.github.io/sunless-wings/',PVPAB=3;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const FEHL={unbekannt:'Dein Konto wurde nicht gefunden. Versuch es gleich noch einmal.',name_belegt:'Diesen Namen gibt es schon.',name_laenge:'Der Name braucht 2 bis 14 Zeichen.',zu_viele:'Gerade melden sich sehr viele an. Versuch es später noch einmal.',laeuft_schon:'Du hast noch einen offenen Angriff.',kein_gegner:'Dieser Spieler ist gerade nicht angreifbar.',warten:'Diesen Spieler hast du gerade erst angegriffen. Nach einer Stunde geht es wieder.',vorbei:'Dieser Angriff ist schon beendet.',netz:'Keine Verbindung. Prüf dein Internet und versuch es noch einmal.'};
 async function rpc(f,p={}){const ab=new AbortController,z=setTimeout(()=>ab.abort(),12000);let r,j;try{r=await fetch(NETZ.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:NETZ.key,'Content-Type':'application/json'},body:JSON.stringify(f==='s_neu'?p:{p_tok:S.tok,...p}),signal:ab.signal});j=await r.json()}catch(e){throw Error('netz')}finally{clearTimeout(z)}if(!r.ok){if(j&&j.message==='unbekannt'){S.tok=null;save()}throw Error(j&&j.message||'netz')}return j}
